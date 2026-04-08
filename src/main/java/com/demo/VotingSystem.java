@@ -33,5 +33,11 @@ public class VotingSystem {
         System.out.println("Alice total: " + vs.getVoteCount("Alice"));
         System.out.println("Bob total:   " + vs.getVoteCount("Bob"));
         System.out.println("================================");
+        
+        try {
+            Thread.sleep(Long.MAX_VALUE); // Keeps the pod running infinitely for Viva evaluation
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
     }
 }

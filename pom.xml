@@ -48,9 +48,9 @@
                             <mainClass>com.demo.VotingSystem</mainClass>
                         </manifest>
                     </archive>
-                    <finalName>voting-system-1.0</finalName>
                 </configuration>
             </plugin>
         </plugins>
+        <finalName>voting-system-1.0</finalName>
     </build>
 </project>
