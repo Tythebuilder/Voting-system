@@ -31,6 +31,7 @@ pipeline {
         }
         stage('Build Docker Image') {
             steps {
+                sh 'docker logout || true' // clear old token
                 sh 'docker build -t $DOCKER_IMAGE .'
             }
         }
