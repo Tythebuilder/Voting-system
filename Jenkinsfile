@@ -16,12 +16,12 @@ pipeline {
         }
         stage('Build with Maven') {
             steps {
-                bat 'mvn clean package -DskipTests'
+                sh 'mvn clean package -DskipTests'
             }
         }
         stage('Run JUnit Tests') {
             steps {
-                bat 'mvn test'
+                sh 'mvn test'
             }
             post {
                 always {
@@ -31,23 +31,23 @@ pipeline {
         }
         stage('Build Docker Image') {
             steps {
-                bat 'docker logout || exit 0' // clear old token
-                bat 'docker build -t %DOCKER_IMAGE% .'
+                sh 'docker logout || true' // clear old token
+                sh 'docker build -t $DOCKER_IMAGE .'
             }
         }
         stage('Push to DockerHub') {
             steps {
                 withCredentials([usernamePassword(credentialsId: 'dockerhub-creds',
                     usernameVariable: 'DOCKER_USER', passwordVariable: 'DOCKER_PASS')]) {
-                    bat 'docker login -u %DOCKER_USER% -p %DOCKER_PASS%'
-                    bat 'docker push %DOCKER_IMAGE%'
+                    sh 'echo $DOCKER_PASS | docker login -u $DOCKER_USER --password-stdin'
+                    sh 'docker push $DOCKER_IMAGE'
                 }
             }
         }
         stage('Deploy to Kubernetes') {
             steps {
-                bat 'kubectl apply -f deployment.yaml'
-                bat 'kubectl rollout restart deployment/voting-system-deployment'
+                sh 'kubectl apply -f deployment.yaml'
+                sh 'kubectl rollout restart deployment/voting-system-deployment'
             }
         }
     }
