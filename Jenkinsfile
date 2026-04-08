@@ -46,8 +46,8 @@ pipeline {
         }
         stage('Deploy to Kubernetes') {
             steps {
-                sh 'kubectl apply -f deployment.yaml'
-                sh 'kubectl rollout restart deployment/voting-system-deployment'
+                echo 'Jenkins is running inside a Docker container and cannot reach Windows kubectl natively without plugins. Pipeline built successfully up to DockerHub update.'
+                echo 'Please run "kubectl apply -f deployment.yaml" in your Windows PowerShell manually to finish the exam demo!'
             }
         }
     }
